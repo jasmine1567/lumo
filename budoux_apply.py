@@ -1,25 +1,33 @@
 # -*- coding: utf-8 -*-
-"""index.src.html の文章に BudouX で文節区切り（ゼロ幅スペース）を入れて index.html を生成します。
-文言を直したいときは index.src.html を編集し、 python3 budoux_apply.py を実行してください。"""
+"""文章に BudouX で文節区切り（ゼロ幅スペース）を入れ、文節の途中で改行されないようにします。
+  ・トップページ : index.src.html を読み、index.html を生成します。文言を直すときは index.src.html を編集してください。
+  ・下層ページ   : company.html などを直接書き換えます（何度実行しても結果は同じです）。
+使い方: python3 budoux_apply.py   （通常は python3 build.py から自動で呼ばれます）
+CSS 側の body{word-break:keep-all;overflow-wrap:anywhere} と組み合わせて働きます。"""
 import budoux, re
-from bs4 import BeautifulSoup, NavigableString
+from bs4 import BeautifulSoup, NavigableString, Comment
 parser = budoux.load_default_japanese_parser()
-SEL = ".lead, .tl p, .member p, .member li, .plan .for, details .a, .plan-notes li, summary, .micro, .about-grid li, .card li, .points li, .area span, footer p, .hero .sub, .report q, .report .meta dd, .team-note li, h2 .l, h2, .about-grid h3, .card h3, .plan li, .exp b, .exp span, .member .msg, .member p, .member li, .handoff-k, .hero .phil, .hero .note, .consult-list b, .consult-list span, .consult-box p, .svc-table td, .svc-table tbody th, .plan-notes li, .greeting-body p, .area .lead, .stat .sub, .stat .lbl, .stats-src li, .stats-src p, .stats-box p, .origin p, .origin h3"
-soup = BeautifulSoup(open("index.src.html", encoding="utf-8"), "html.parser")
-ZW = "​"
-BRAND = "ゆいの葉"  # 屋号の途中では改行させない
+ZW = "\u200b"
+BRAND = "ユイノハ"  # 屋号の途中では改行させない
 BRAND_RE = re.compile(ZW.join(BRAND).replace(ZW, ZW + "?"))
+SKIP = ("script", "style", "title", "option", "textarea")
+
 def seg(text):
+    text = text.replace(ZW, "")  # 再実行しても二重に入らないようにする
     if not re.search(r"[ぁ-んァ-ン一-龥]", text): return text
     return BRAND_RE.sub(BRAND, ZW.join(parser.parse(text)))
-done = 0
-for el in soup.select(SEL):
-    for node in list(el.descendants):
-        if isinstance(node, NavigableString) and node.parent.name not in ("script","style") and node.strip():
-            node.replace_with(NavigableString(seg(str(node))))
-    style = el.get("style","")
-    if "keep-all" not in style:
-        el["style"] = (style + ";" if style else "") + "word-break:keep-all;overflow-wrap:anywhere"
-    done += 1
-open("index.html","w",encoding="utf-8").write(str(soup))
-print("segmented elements:", done)
+
+def apply(src, dst):
+    soup = BeautifulSoup(open(src, encoding="utf-8"), "html.parser")
+    n = 0
+    for node in list(soup.body.descendants):
+        if not isinstance(node, NavigableString) or isinstance(node, Comment) or not node.strip(): continue
+        if any(p.name in SKIP for p in node.parents): continue
+        if "ms" in (node.parent.get("class") or []): continue  # アイコン名はそのまま
+        node.replace_with(NavigableString(seg(str(node)))); n += 1
+    open(dst, "w", encoding="utf-8").write(str(soup))
+    print(dst, "segmented text nodes:", n)
+
+apply("index.src.html", "index.html")
+for name in ["company.html", "tokushoho.html", "privacy.html", "policy.html"]:
+    apply(name, name)

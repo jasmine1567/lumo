@@ -9,10 +9,10 @@
 <link href="images/favicon.png" rel="icon" type="image/png"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Zen+Maru+Gothic:wght@500;700&amp;family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Murecho:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{--bg-2:#F7F5F0;--ink:#1F2419;--ink-2:#5F6557;--line:#E3DED5;--accent:#AD8B36;--navy:#1F2419;
---sans:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;--round:"Quicksand","Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",system-ui,sans-serif}
+--sans:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;--round:"Murecho","Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.9;font-size:15.5px;letter-spacing:.02em;-webkit-font-smoothing:antialiased;overflow-wrap:break-word;font-feature-settings:"palt"}
 a{color:inherit;text-decoration:none} ul,ol{list-style:none} img{display:block;max-width:100%}
@@ -22,12 +22,12 @@ header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:bl
 .logo{display:flex;align-items:center;gap:12px} .logo img{height:68px;width:auto}
 .back{font-size:13.5px;font-weight:500;letter-spacing:.06em;border-bottom:1px solid transparent;padding:6px 0} .back:hover{border-color:var(--accent)}
 main{padding:72px 0 96px}
-.k{display:block;font-family:var(--round);font-size:13px;letter-spacing:.3em;color:var(--accent);margin-bottom:14px;font-weight:500}
-h1{font-family:var(--round);font-weight:500;font-size:clamp(24px,3vw,32px);line-height:1.5;letter-spacing:.04em}
+.k{display:block;font-family:var(--round);font-size:13px;letter-spacing:.3em;color:var(--accent);margin-bottom:14px;font-weight:600}
+h1{font-family:var(--round);font-weight:600;font-size:clamp(24px,3vw,32px);line-height:1.5;letter-spacing:.04em}
 h1::after{content:"";display:block;width:62px;height:14px;margin:18px 0 36px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 16'><path fill='%234A6410' d='M14 15C8.6 14.2 3.6 9.6 1.5 2.2 8.4 2.6 13.2 7.4 14 15Z'/><path fill='%23869A32' d='M14 15c.8-7.6 5.6-12.4 12.5-12.8C24.4 9.6 19.4 14.2 14 15Z'/></svg>") right 0 top 0/20px 12px no-repeat,linear-gradient(var(--accent),var(--accent)) left 0 bottom 3px/36px 1px no-repeat}
 body{word-break:keep-all;overflow-wrap:anywhere;text-wrap-style:pretty} h1,h2,th,td,li{text-wrap-style:balance} p{text-wrap-style:pretty} .logo,.logo img{flex:none}
 .lead{color:var(--ink-2);margin-bottom:40px}
-h2{font-family:var(--round);font-weight:500;font-size:19px;letter-spacing:.04em;margin:44px 0 14px;padding-left:14px;border-left:3px solid var(--accent);line-height:1.5}
+h2{font-family:var(--round);font-weight:600;font-size:19px;letter-spacing:.04em;margin:44px 0 14px;padding-left:14px;border-left:3px solid var(--accent);line-height:1.5}
 p{margin-bottom:14px} p+ul,p+ol{margin-top:-4px}
 ol{counter-reset:n;margin-bottom:14px} ol li{position:relative;padding-left:30px;margin-bottom:6px;counter-increment:n}
 ol li::before{content:"（"counter(n)"）";position:absolute;left:0;color:var(--ink-2);font-size:13px;top:.15em}

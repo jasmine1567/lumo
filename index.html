@@ -12,6 +12,7 @@
 <meta content="website" property="og:type"/>
 <meta content="https://jasmine1567.github.io/lumo/" property="og:url"/>
 <link href="images/favicon.png" rel="icon" type="image/png"/>
+<script>document.documentElement.classList.add("js")</script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Murecho:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
@@ -528,7 +529,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 }
 
 /* ===== オリーブの二枚葉モチーフ ===== */
-.hero .pre::before,.greeting .k::before,.origin .k::before{content:"";display:inline-block;width:22px;height:13px;background:var(--leaf) center/contain no-repeat;margin-right:10px;vertical-align:-1px}
+.hero .pre::before,.greeting .k::before{content:"";display:inline-block;width:22px;height:13px;background:var(--leaf) center/contain no-repeat;margin-right:10px;vertical-align:-1px}
 .hero::after{content:"";position:absolute;left:-54px;bottom:-46px;width:330px;height:189px;background:var(--leaf-pale) center/contain no-repeat;opacity:.5;transform:rotate(14deg);pointer-events:none;z-index:1}
 .handoff-k::before{content:"";display:block;width:36px;height:21px;margin:0 auto 16px;background:var(--leaf) center/contain no-repeat}
 .sec.alt,.contact,.origin,.numbers,footer{position:relative;overflow:hidden}
@@ -600,9 +601,80 @@ p,details .a,.lead,.micro,.greeting-body p,.plan-notes li{text-wrap-style:pretty
 @media (max-width:1140px){.card h3{white-space:normal}.card{padding:28px 22px}}
 @media (max-width:420px){.numbers div{padding-inline:8px}.numbers b{font-size:19px;letter-spacing:0}}
 @media (max-width:420px){.stats{grid-template-columns:minmax(0,1fr)}.stat{padding-inline:20px}.stat .num{font-size:29px}}
+
+/* ===== 動き（アニメーション） =====
+   方針: 静かに1回だけ。点滅・揺れ・カウントダウンは使わない。「動きを減らす」設定の端末では一切動かさない。 */
+@keyframes y-rise{from{opacity:0;transform:translateY(20px)}}
+@keyframes y-fade{from{opacity:0}}
+@keyframes y-zoom{from{transform:scale(1.12)}}
+@keyframes y-draw{from{transform:scaleX(0)}}
+@keyframes y-sproutL{from{transform:rotate(-80deg) scale(.1);opacity:0}60%{transform:rotate(8deg) scale(1.06);opacity:1}}
+@keyframes y-sproutR{from{transform:rotate(80deg) scale(.1);opacity:0}60%{transform:rotate(-8deg) scale(1.06);opacity:1}}
+@keyframes y-pop{from{transform:scale(.3);opacity:0}70%{transform:scale(1.1);opacity:1}}
+@keyframes y-ring{from{transform:scale(.9);opacity:.8}to{transform:scale(1.9);opacity:0}}
+@keyframes y-meetL{from{transform:translate(-56px,-10px) rotate(-24deg);opacity:0}55%{opacity:1}}
+@keyframes y-meetR{from{transform:translate(56px,-10px) rotate(24deg);opacity:0}55%{opacity:1}}
+@keyframes y-glow{from{transform:scale(.6);opacity:.9}to{transform:scale(5);opacity:0}}
+@keyframes y-sheen{0%,64%{left:-60%}100%{left:130%}}
+/* 1 ふわっと表示 */
+.js [data-rv]{opacity:0;transform:translateY(20px)}
+.js [data-rv].in{opacity:1;transform:none;transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--rv-i,0)*.12s)}
+/* 2 見出しの芽吹き（JSが金の線と葉を差し込み、元の飾りと置き換える） */
+.sh.has-orn h2::after{content:none}
+.orn{display:flex;align-items:flex-end;gap:6px;margin-top:18px;height:14px}
+.orn i{display:block;width:36px;height:1px;background:var(--accent);margin-bottom:3px;transform-origin:left}
+.orn svg{width:20px;height:12px;overflow:visible;flex:none;margin-bottom:2px}
+.orn .lf-l,.orn .lf-r,.pair .lf-l,.pair .lf-r{transform-box:fill-box}
+.orn .lf-l,.pair .lf-l{transform-origin:100% 100%}.orn .lf-r,.pair .lf-r{transform-origin:0 100%}
+.sh:not(.center) .orn i:last-child{display:none}
+.sh.center .orn{justify-content:center}
+.sh.center .orn i:first-child{transform-origin:right}
+.sh.in .orn i{animation:y-draw .7s .35s ease-out both}
+.sh.in .orn .lf-l{animation:y-sproutL .9s .55s cubic-bezier(.3,.8,.3,1) both}
+.sh.in .orn .lf-r{animation:y-sproutR .9s .75s cubic-bezier(.3,.8,.3,1) both}
+/* 3 数字のカウントアップ */
+.stat .num,.numbers b{font-variant-numeric:tabular-nums}
+/* 4 冒頭: 写真のゆっくりズームと、見出しが1行ずつ現れる */
+.hero-photo img{animation:y-zoom 7s cubic-bezier(.2,.6,.2,1) both}
+.hero .pre{animation:y-fade .9s .1s both}
+.hero h1 .l{animation:y-rise .95s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 .l:nth-child(1){animation-delay:.25s}.hero h1 .l:nth-child(2){animation-delay:.47s}.hero h1 .l:nth-child(3){animation-delay:.69s}
+.hero .phil{animation:y-rise .9s 1.05s both}.hero .note{animation:y-fade .9s 1.3s both}.hero .links{animation:y-fade .9s 1.45s both}
+/* 6 触ると浮くカード、静かに光るボタン */
+.card,.plan,.sim-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+@media (hover:hover){
+  .card:hover,.plan:hover,.sim-card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(31,36,25,.11)}
+  .card:hover,.plan:not(.featured):hover{border-color:#D9CFAE}
+}
+form .btn-primary,.nav .btn-primary{position:relative;overflow:hidden}
+form .btn-primary::after,.nav .btn-primary::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.26),transparent);transform:skewX(-18deg);animation:y-sheen 4.6s ease-in-out infinite}
+.btn:active{transform:scale(.98)}
+/* 7 ご成婚までの道がつながる */
+.tl-track::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--green),var(--accent));transform:scaleX(0);transform-origin:left}
+.tl.in .tl-track::before{transform:none;animation:y-draw 3.2s .2s cubic-bezier(.4,.1,.3,1) both}
+html:not(.js) .tl-track::before{transform:none}
+.js .tl li{opacity:0}
+.js .tl.in li{opacity:1;animation:y-fade .7s both;animation-delay:calc(.2s + var(--i,0)*.55s)}
+.js .tl.in li .node{animation:y-pop .6s both;animation-delay:calc(.2s + var(--i,0)*.55s)}
+.tl li.goal .node::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--accent);opacity:0}
+.tl.in li.goal .node::after{animation:y-ring 1.4s 3.5s ease-out 2 both}
+/* 8 寄り添う二枚葉（名前の由来） */
+.pair{position:relative;width:74px;height:44px;margin-bottom:18px}
+.pair svg{width:100%;height:100%;overflow:visible;display:block}
+.pair i{position:absolute;left:50%;top:92%;width:14px;height:14px;margin:-7px;border-radius:50%;border:2px solid var(--accent);opacity:0}
+.origin.in .pair .lf-l{animation:y-meetL 1.7s .2s cubic-bezier(.3,.7,.2,1) both}
+.origin.in .pair .lf-r{animation:y-meetR 1.7s .32s cubic-bezier(.3,.7,.2,1) both}
+.origin.in .pair i{animation:y-glow 1.5s 1.85s ease-out both}
+@media (max-width:960px){.origin .pair{margin-inline:0}}
+@media print{.js [data-rv],.js .tl li{opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js [data-rv],.js .tl li{opacity:1;transform:none}
+  .tl-track::before{transform:none}
+}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"結婚相談所ユイノハ","description":"宮崎県都城市を拠点とするIBJ正規加盟の結婚相談所。20代・30代向け。全国オンライン対応。","url":"https://jasmine1567.github.io/lumo/","image":"https://jasmine1567.github.io/lumo/images/ogp.jpg","telephone":"+81-986-00-0000","address":{"@type":"PostalAddress","addressRegion":"宮崎県","addressLocality":"都城市","streetAddress":"上川東4丁目5975-1 都城サンプラザホテル2階（CONNECT内）","postalCode":"885-0012","addressCountry":"JP"},"areaServed":"JP","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"19:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"10:00","closes":"18:00"}],"priceRange":"¥¥"}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"結婚相談所ユイノハ","alternateName":["ユイノハ","yuinoha"],"description":"宮崎県都城市を拠点とするIBJ正規加盟の結婚相談所。20代・30代向け。全国オンライン対応。","url":"https://jasmine1567.github.io/lumo/","image":"https://jasmine1567.github.io/lumo/images/ogp.jpg","telephone":"+81-986-00-0000","address":{"@type":"PostalAddress","addressRegion":"宮崎県","addressLocality":"都城市","streetAddress":"上川東4丁目5975-1 都城サンプラザホテル2階（CONNECT内）","postalCode":"885-0012","addressCountry":"JP"},"areaServed":"JP","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"19:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"10:00","closes":"18:00"}],"priceRange":"¥¥"}
 </script>
 </head>
 <body data-results="ibj" data-team="solo">
@@ -627,7 +699,7 @@ p,details .a,.lead,.micro,.greeting-body p,.plan-notes li{text-wrap-style:pretty
 <li><a href="#counselor">カウンセラー</a></li>
 <li><a href="#plans">料金プラン</a></li>
 <li><a href="#flow">ご入会の​流れ</a></li>
-<li><a href="#faq">よく​ある​質問</a></li>
+<li><a href="#faq">よく​ある​ご質問</a></li>
 </ul>
 <a class="btn btn-primary" href="#contact">無料相談の​ご予約</a>
 <button aria-label="メニュー" class="menu-btn" onclick="document.getElementById('mnav').classList.toggle('open')"><span></span></button>
@@ -637,7 +709,7 @@ p,details .a,.lead,.micro,.greeting-body p,.plan-notes li{text-wrap-style:pretty
 <a href="#counselor" onclick="mnav.classList.remove('open')">カウンセラー</a>
 <a href="#plans" onclick="mnav.classList.remove('open')">料金プラン</a>
 <a href="#flow" onclick="mnav.classList.remove('open')">ご入会の​流れ</a>
-<a href="#faq" onclick="mnav.classList.remove('open')">よく​ある​質問</a>
+<a href="#faq" onclick="mnav.classList.remove('open')">よく​ある​ご質問</a>
 <a href="#contact" onclick="mnav.classList.remove('open')">無料相談の​ご予約</a>
 </nav>
 </header>
@@ -657,7 +729,7 @@ p,details .a,.lead,.micro,.greeting-body p,.plan-notes li{text-wrap-style:pretty
 </div>
 <div class="scroll"><span></span>SCROLL</div>
 </div>
-<div class="hero-photo"><img alt="穏やかな雰囲気で話す男女" src="images/hero.jpg"/></div>
+<div class="hero-photo"><img alt="川沿いを並んで歩く男女の後ろ姿" src="images/hero.jpg"/></div>
 </section>
 <!-- HANDOFF -->
 <section class="handoff-sec" id="handoff">
@@ -879,6 +951,7 @@ p,details .a,.lead,.micro,.greeting-body p,.plan-notes li{text-wrap-style:pretty
 <div class="wrap">
 <div class="mark"><img alt="yuinoha 結婚相談所ユイノハ" height="343" src="images/logo.png" width="900"/></div>
 <div>
+<div aria-hidden="true" class="pair"><svg viewbox="0 0 28 16"><path class="lf-l" d="M14 15C8.6 14.2 3.6 9.6 1.5 2.2 8.4 2.6 13.2 7.4 14 15Z" fill="#4A6410"></path><path class="lf-r" d="M14 15c.8-7.6 5.6-12.4 12.5-12.8C24.4 9.6 19.4 14.2 14 15Z" fill="#869A32"></path></svg><i></i></div>
 <span class="k">名前の​由来</span>
 <h3>ふたりで、​実を​結ぶ。</h3>
 <p>オリーブは、​1本だけでは​実が​つきにくく、​異なる​品種を​そばに​植える​ことで、​実りやすくなる​木です。</p>
@@ -1081,7 +1154,7 @@ p,details .a,.lead,.micro,.greeting-body p,.plan-notes li{text-wrap-style:pretty
 <li><span class="when">1〜3か​月</span><div class="node"><span class="ms">handshake</span></div><span class="n">03</span><h3>お見合い</h3><p>月2〜4件が​目安。​日程と​場所の​手配は​仲人が​行います。</p></li>
 <li><span class="when">3〜6か​月</span><div class="node"><span class="ms">local_cafe</span></div><span class="n">04</span><h3>仮交際</h3><p>複数の​方と​並行して​会えます。​デート後に​短い​振り返りを​行います。</p></li>
 <li><span class="when">6〜10か​月</span><div class="node"><span class="ms">favorite</span></div><span class="n">05</span><h3>真剣交際</h3><p>お一人に​絞り、​結婚​後の​生活に​ついて​具体的に​話し合います。</p></li>
-<li class="goal"><span class="when">〜12か​月</span><div class="node"><span class="ms fill">celebration</span></div><span class="n">06</span><h3>ご成婚</h3><p>プロポーズと​ご両家への​挨拶まで、​仲人が​付き添います。</p></li>
+<li class="goal"><span class="when">〜12か​月</span><div class="node"><span class="ms fill">celebration</span></div><span class="n">06</span><h3>ご成婚</h3><p>プロポーズの​準備から​ご両家への​ご挨拶まで、​仲人が​相談に​乗ります。</p></li>
 </ol>
 </div>
 </div>
@@ -1213,7 +1286,7 @@ p,details .a,.lead,.micro,.greeting-body p,.plan-notes li{text-wrap-style:pretty
 <p class="micro">LINEは​いつでも​送信いただけます​（返信は​対応時間内に​順次）。​電話は​平日19〜22時、​土日10〜18時。</p>
 </div>
 <form action="#" method="post" onsubmit="alert('※デモです。送信先（フォームサービス）を設定してください。');return false;">
-<div class="f"><label>お名前​（ニックネーム可）<small>必須</small></label><input name="name" placeholder="例：なかの" required="" type="text"/></div>
+<div class="f"><label>お名前​（ニックネーム可）<small>必須</small></label><input name="name" placeholder="例：たなか" required="" type="text"/></div>
 <div class="f row">
 <div><label>年齢<small>必須</small></label><select name="age" required=""><option value="">選択してください</option><option>20〜24歳</option><option>25〜29歳</option><option>30〜34歳</option><option>35〜39歳</option><option>40〜45歳</option><option>46歳以上</option></select></div>
 <div><label>ご希望の​連絡方法<small>必須</small></label><select name="contact" required=""><option value="">選択してください</option><option>LINE</option><option>メール</option><option>電話</option></select></div>
@@ -1257,5 +1330,39 @@ p,details .a,.lead,.micro,.greeting-body p,.plan-notes li{text-wrap-style:pretty
 <a class="btn btn-line" href="#contact">LINEで​無料相談</a>
 <a class="btn btn-primary" href="#plans">料金を​見る</a>
 </div>
+<script>
+/* 動きの制御: 画面に入った要素に .in を付けるだけ。対応していない環境では、最初から全文を表示します。 */
+(function(){
+  var root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!('IntersectionObserver' in window)){root.classList.remove('js');return;}
+  var LL="M14 15C8.6 14.2 3.6 9.6 1.5 2.2 8.4 2.6 13.2 7.4 14 15Z",LR="M14 15c.8-7.6 5.6-12.4 12.5-12.8C24.4 9.6 19.4 14.2 14 15Z";
+  // 2 見出しの飾りを、動かせる形に差し替え
+  document.querySelectorAll('.sh').forEach(function(sh){var h=sh.querySelector('h2');if(!h)return;
+    var o=document.createElement('span');o.className='orn';o.setAttribute('aria-hidden','true');
+    o.innerHTML='<i></i><svg viewBox="0 0 28 16"><path class="lf-l" fill="#4A6410" d="'+LL+'"/><path class="lf-r" fill="#869A32" d="'+LR+'"/></svg><i></i>';
+    h.appendChild(o);sh.classList.add('has-orn');});
+  // 7 流れの各ステップに順番を付ける
+  document.querySelectorAll('.tl li').forEach(function(li,i){li.style.setProperty('--i',i);});
+  // 1 ふわっと表示の対象（同じ並びの中では順に少しずつ遅らせる）
+  var sel='.sh,.handoff-k,.hcard,.harrow,.cmp-row,.rlabel,.res,.about-grid>*,.card,.member,.greeting,.origin .wrap>*,.plan,.svc-table,.plan-notes,.sim-card,.consult-box,.stats-box,.stat,.report,details,.area .wrap>*,.contact .wrap>*,.numbers .wrap>div';
+  var rv=[].slice.call(document.querySelectorAll(sel)).filter(function(el){return !el.closest('.hero')&&el.offsetParent!==null;});
+  rv.forEach(function(el){el.setAttribute('data-rv','');
+    var sib=[].slice.call(el.parentNode.children).filter(function(c){return c.hasAttribute('data-rv');});
+    el.style.setProperty('--rv-i',Math.min(sib.length-1,5));});
+  // 3 数字のカウントアップ
+  function count(box){if(still||box.dataset.counted)return;box.dataset.counted=1;
+    var w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT),n,list=[];while(n=w.nextNode())list.push(n);
+    list.forEach(function(node){var m=node.nodeValue.match(/^(\D*?)(\d[\d,]*(?:\.\d+)?)(.*)$/);if(!m)return;
+      var to=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,comma=m[2].indexOf(',')>-1,t0=performance.now(),dur=1500;
+      (function f(t){var p=Math.min(1,(t-t0)/dur),v=to*(1-Math.pow(1-p,3)),s=dec?v.toFixed(dec):String(Math.round(v));
+        if(comma)s=Number(s).toLocaleString('en-US');node.nodeValue=m[1]+(p<1?s:m[2])+m[3];if(p<1)requestAnimationFrame(f);})(t0);});}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;io.unobserve(el);el.classList.add('in');
+    if(el.matches('.stat'))count(el.querySelector('.num'));
+    if(el.matches('.numbers .wrap>div:first-child'))count(el.querySelector('b'));
+    if(el.hasAttribute('data-rv'))setTimeout(function(){el.removeAttribute('data-rv');el.style.removeProperty('--rv-i');},1800);});},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+  rv.forEach(function(el){io.observe(el);});
+  document.querySelectorAll('.tl,.origin').forEach(function(el){io.observe(el);});
+})();
+</script>
 </body>
 </html>
